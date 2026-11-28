@@ -3,10 +3,10 @@ import Link from "next/link";
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
-  { name: "Projects", href: "/Projects" },
-  { name: "Education", href: "/Education" },
-  { name: "Skills", href: "/Skills" },
-  { name: "Contact", href: "/Contact" },
+  { name: "Projects", href: "/projects" },
+  { name: "Education", href: "/education" },
+  { name: "Skills", href: "/skills" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {

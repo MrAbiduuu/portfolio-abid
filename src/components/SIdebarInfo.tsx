@@ -1,5 +1,6 @@
 import { contacts } from "@/links/ContactLinks";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 const SidebarInfo = () => {
@@ -42,23 +43,65 @@ const SidebarInfo = () => {
         </div>
       </div>
       <div className="mt-auto flex justify-center gap-4 px-4 py-6">
-        {contacts.map((contact) => {
-          const Icon = contact.icon;
-
-          return (
-            <a
-              key={contact.name}
-              href={contact.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={contact.name}
-              title={contact.name}
-              className="text-2xl text-base-content/70 transition-all duration-300 hover:-translate-y-1 hover:text-primary"
+        <div className="fab fab-flower">
+          <div
+            tabIndex={0}
+            role="button"
+            aria-label="Open social links"
+            className="btn btn-circle btn-lg"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              className="size-6"
+              aria-hidden="true"
             >
-              <Icon />
-            </a>
-          );
-        })}
+              <path d="M8.75 3.75a.75.75 0 0 0-1.5 0v3.5h-3.5a.75.75 0 0 0 0 1.5h3.5v3.5a.75.75 0 0 0 1.5 0v-3.5h3.5a.75.75 0 0 0 0-1.5h-3.5v-3.5Z" />
+            </svg>
+          </div>
+
+          {/* Main action */}
+          <Link
+            href="/contact"
+            aria-label="Contact me"
+            title="Contact Me"
+            className="fab-main-action btn btn-circle btn-lg btn-primary"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              className="size-6"
+              aria-hidden="true"
+            >
+              <path
+                fillRule="evenodd"
+                d="M11.013 2.513a1.75 1.75 0 0 1 2.475 2.474L6.226 12.25a2.751 2.751 0 0 1-.892.596l-2.047.848a.75.75 0 0 1-.98-.98l.848-2.047a2.75 2.75 0 0 1 .596-.892l7.262-7.261Z"
+                clipRule="evenodd"
+              />
+            </svg>
+          </Link>
+
+          {/* Social contact links */}
+          {contacts.map((contact) => {
+            const Icon = contact.icon;
+
+            return (
+              <Link
+                key={contact.name}
+                href={contact.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={contact.name}
+                title={contact.name}
+                className="btn btn-circle btn-lg text-2xl text-base-content/70 transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:text-primary"
+              >
+                <Icon />
+              </Link>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
